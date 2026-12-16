@@ -31,56 +31,43 @@ The "vehicle" category contains four subordinate-level categories:
    python decode.py -sbjDir ${subject_exp_ID} -sbj ${subject_exp_ID}
    ```
 3. The time-resolved decoding results will be saved under `${EXPDIR}/results/${subject_exp_ID}/result.thrsX`, where X depends on the threshold for voxel outlier removal. The subdirectory structure depends on the parameter settings. With the default settings, the results will be saved in: 
-
    ```
    ${EXPDIR}/results/${subject_exp_ID}/result.thrs1p/mask_intact_vs_scramble_tstat_onesided_p0001_clusterNN1vx40_GlasserMasked/decode_indvGM/HVC/voxel.top400/super.postTrialNorm/
    ```
    This directory contains the following two files:
-
    ```
    ${subject_exp_ID}_trMammal_vs_trVehicle_nVolWin3both_winAvrtAvr.pdf
    ${subject_exp_ID}_trMammal_vs_trVehicle_nVolWin3both_winAvrtAvr.npz
    ```
-
    The file names may vary depending on the parameter settings.
    The PDF file shows the time course of decoding accuracy,
    and the NPZ file contains the corresponding numerical results.
 
-
 ## Decoding superordinate-level object categories using ROI-averaged signals
 Run the same python code similarly but with an 'univariate' option as
-
-```
-python decode.py -sbjDir ${subject_exp_ID} -sbj ${subject_exp_ID} --univariate 1
-```
-
+   ```
+   python decode.py -sbjDir ${subject_exp_ID} -sbj ${subject_exp_ID} --univariate 1
+   ```
 You will find the results under 'decodeUniVar_indvGM' instead of 'decode_indvGM'.
-
 
 # Decoding subordinate-level object categories
 All eight object categories at subordinate-level ('Male','Female','SiberianHusky','ToyPoodle','AirLiner','Fighter','Jeep',and 'SportsCar') decoding can be performed as follows.
 
 1. Move to `${EXPDIR}/decode` 
 2. Run the following command:
-   
    ```
    python decodeSub8way.py -sbjDir ${subject_exp_ID} -sbj ${subject_exp_ID}
    ```
-
 3. The time-resolved decoding results will be saved under `${EXPDIR}/results/${subject_exp_ID}/result.thrsX`. X depends on the threshold for voxel outlier removal. Under this directory, you will find the hierarchical directory structure depending on your setting of the parameter. If it is default setup, it will be 
-
-```
-${EXPDIR}/results/${subject_exp_ID}/result.thrs1p/mask_intact_vs_scramble_tstat_onesided_p0001_clusterNN1vx40_GlasserMasked/decode_indvGM/HVC/voxel.top400/sub8way.postTrialNorm/
-```
-
-Under this directory, there should be two files like
-
-```
-${subject_exp_ID}_sub8way_nVolWin3both_winAvrtAvr.pdf
-${subject_exp_ID}_sub8way_nVolWin3both_winAvrtAvr.npz
-```
-
-The base file names of these files can change according to the parameter you choose. pdf is a visualization of the time course of time-resolved decoding and npz file corresponds to its numerical data. 
+   ```
+   ${EXPDIR}/results/${subject_exp_ID}/result.thrs1p/mask_intact_vs_scramble_tstat_onesided_p0001_clusterNN1vx40_GlasserMasked/decode_indvGM/HVC/voxel.top400/sub8way.postTrialNorm/
+   ```
+   Under this directory, there should be two files like
+   ```
+   ${subject_exp_ID}_sub8way_nVolWin3both_winAvrtAvr.pdf
+   ${subject_exp_ID}_sub8way_nVolWin3both_winAvrtAvr.npz
+   ```
+   The base file names of these files can change according to the parameter you choose. pdf is a visualization of the time course of time-resolved decoding and npz file corresponds to its numerical data. 
 
 
 # Split-half decoding analysis
@@ -89,55 +76,42 @@ This performs the same analysis to the superordinate-level object category decod
 
 1. Move to `${EXPDIR}/decode`
 2. Run the following command:
-   
    ```
    python decodeSplitHalf.py -sbjDir ${subject_exp_ID} -sbj ${subject_exp_ID} -rp odd
    ```
    (for odd run dataset)
-
    or 
-
    ```
    python decodeSplitHalf.py -sbjDir ${subject_exp_ID} -sbj ${subject_exp_ID} -rp even
    ```
    (for even run dataset)
-
 3. The time-resolved decoding results for each dataset will be saved under `${EXPDIR}/results/${subject_exp_ID}/result.thrsX`. X depends on the threshold for voxel outlier removal. Under this directory, you will find the hierarchical directory structure depending on your setting of the parameter. If it is default setup, it will be 
+   ```
+   ${EXPDIR}/results/${subject_exp_ID}/result.thrs1p/mask_intact_vs_scramble_tstat_onesided_p0001_clusterNN1vx40_GlasserMasked/decode_indvGM/HVC/voxel.top400/super.postTrialNorm.oddRun
+   ```
+   or
 
-```
-${EXPDIR}/results/${subject_exp_ID}/result.thrs1p/mask_intact_vs_scramble_tstat_onesided_p0001_clusterNN1vx40_GlasserMasked/decode_indvGM/HVC/voxel.top400/super.postTrialNorm.oddRun
-```
-
-or
-
-```
-${EXPDIR}/results/${subject_exp_ID}/result.thrs1p/mask_intact_vs_scramble_tstat_onesided_p0001_clusterNN1vx40_GlasserMasked/decode_indvGM/HVC/voxel.top400/super.postTrialNorm.evenRun
-```
-
-Under each of directory, there should be two files like
-
-```
-${subject_exp_ID}_trMammal_vs_trVehicle_nVolWin3both_winAvrtAvr_[even or odd]Run.pdf
-${subject_exp_ID}_trMammal_vs_trVehicle_nVolWin3both_winAvrtAvr_[even or odd]Run.npz
-```
-
-The base file names of these files can change according to the parameter you choose. pdf is a visualization of the time course of time-resolved decoding and npz file corresponds to its numerical data. 
-
+   ```
+   ${EXPDIR}/results/${subject_exp_ID}/result.thrs1p/mask_intact_vs_scramble_tstat_onesided_p0001_clusterNN1vx40_GlasserMasked/decode_indvGM/HVC/voxel.top400/super.postTrialNorm.evenRun
+   ```
+   Under each of directory, there should be two files like
+   ```
+   ${subject_exp_ID}_trMammal_vs_trVehicle_nVolWin3both_winAvrtAvr_[even or odd]Run.pdf
+   ${subject_exp_ID}_trMammal_vs_trVehicle_nVolWin3both_winAvrtAvr_[even or odd]Run.npz
+   ```
+   The base file names of these files can change according to the parameter you choose. pdf is a visualization of the time course of time-resolved decoding and npz file corresponds to its numerical data. 
 
 ## Decoding without temporal smoothing
 Run the same python code similarly but run the code with an `-nw 0` option as
-
-```
-python decode.py -sbjDir ${subject_exp_ID} -sbj ${subject_exp_ID} -nw 0
-```
-
-With `-nw 0`, only a single volume is used at each time point, without temporal smoothing before decoding.
-You will find the results in the same location as described above for the decoding after smoothing (identical to `-nw 3`) and accordingly the file names are changed as 
-
-```
-${subject_exp_ID}_trMammal_vs_trVehicle_nVolWin0both_winAvrtAvr.pdf
-${subject_exp_ID}_trMammal_vs_trVehicle_nVolWin0both_winAvrtAvr.npz
-```
+   ```
+   python decode.py -sbjDir ${subject_exp_ID} -sbj ${subject_exp_ID} -nw 0
+   ```
+   With `-nw 0`, only a single volume is used at each time point, without temporal smoothing before decoding.
+   You will find the results in the same location as described above for the decoding after smoothing (identical to `-nw 3`) and accordingly the file names are changed as 
+   ```
+   ${subject_exp_ID}_trMammal_vs_trVehicle_nVolWin0both_winAvrtAvr.pdf
+   ${subject_exp_ID}_trMammal_vs_trVehicle_nVolWin0both_winAvrtAvr.npz
+   ```
 
 # Latency-stratified decoding analysis
 ## Decoding superordinate-level object categories for latency-split groups
@@ -145,41 +119,33 @@ The label convention is the same as the main decoding analysis described above.
 
 1. Move to `${EXPDIR}/decode`
 2. Run the following command: 
-
    ```
    python decodeLatencyGroup.py -sbjDir ${subject_exp_ID} -sbj ${subject_exp_ID}
    ```
-
 3. The time-resolved decoding result will be saved under `${EXPDIR}/results/${subject_exp_ID}/result.thrsX`. X depends on the threshold for voxel outlier removal. Under this directory, you will find the hierarchical directory structure depending on your setting of the parameter. If it is default setup, it will be 
-
-```
-${EXPDIR}/results/${subject_exp_ID}/result.thrs1p/mask_intact_vs_scramble_tstat_onesided_p0001_clusterNN1vx40_GlasserMasked/decode_indvGM/HVC/voxel.top400.latencyEvenSplit/super.postTrialNorm/
-```
-
-This directory contains two files for each latency group:
-
-```
-${subject_exp_ID}_trMammal_vs_trVehicle_nVolWin3both_winAvrtAvr_latOrderVox[Group 1 start voxel order]to[Group 1 end voxel order].pdf
-${subject_exp_ID}_trMammal_vs_trVehicle_nVolWin3both_winAvrtAvr_latOrderVox[Group 1 start voxel order]to[Group 1 end voxel order].npz
-...
-${subject_exp_ID}_trMammal_vs_trVehicle_nVolWin3both_winAvrtAvr_latOrderVox[Group N start voxel order]to[Group N end voxel order].pdf
-${subject_exp_ID}_trMammal_vs_trVehicle_nVolWin3both_winAvrtAvr_latOrderVox[Group N start voxel order]to[Group N end voxel order].npz
-```
-
-The base file names of these files can change according to the parameter you choose. pdf is a visualization of the time course of time-resolved decoding and npz file corresponds to its numerical data. N can be changed (default: 4). The voxel order indices are zero-based, with the start index inclusive and the end index exclusive.
+   ```
+   ${EXPDIR}/results/${subject_exp_ID}/result.thrs1p/mask_intact_vs_scramble_tstat_onesided_p0001_clusterNN1vx40_GlasserMasked/decode_indvGM/HVC/voxel.top400.latencyEvenSplit/super.postTrialNorm/
+   ```
+   This directory contains two files for each latency group:
+   ```
+   ${subject_exp_ID}_trMammal_vs_trVehicle_nVolWin3both_winAvrtAvr_latOrderVox[Group 1 start voxel order]to[Group 1 end voxel order].pdf
+   ${subject_exp_ID}_trMammal_vs_trVehicle_nVolWin3both_winAvrtAvr_latOrderVox[Group 1 start voxel order]to[Group 1 end voxel order].npz
+   ...
+   ${subject_exp_ID}_trMammal_vs_trVehicle_nVolWin3both_winAvrtAvr_latOrderVox[Group N start voxel order]to[Group N end voxel order].pdf
+   ${subject_exp_ID}_trMammal_vs_trVehicle_nVolWin3both_winAvrtAvr_latOrderVox[Group N start voxel order]to[Group N end voxel order].npz
+   ```
+   The base file names of these files can change according to the parameter you choose. pdf is a visualization of the time course of time-resolved decoding and npz file corresponds to its numerical data. N can be changed (default: 4). The voxel order indices are zero-based, with the start index inclusive and the end index exclusive.
 
 
 ## Decoding with label permutation
 You can prepare the decoding results for label permutation tests by shuffling trial labels within each run, using the following options:
+   ```
+   python decode.py -sbjDir ${subject_exp_ID} -sbj ${subject_exp_ID} -shfl 1 -shfl_s 0
+   ```
+   `shfl` option specifies whether labels are shuffled (= 1) or not (= 0, default). For a given random seed, the same label permutation is used across all time points within each trial.
+   `shfl_s` option specifies the random seed for shuffling. The argument should be an integer. If you specify the same argument number, the same shuffling results will be reproduced. You can use these options for univariate decoding, subordinate decoding, split-half decoding, and latency-stratified decoding as well. The suffix `_shfl_s[seed]` is appended to the base file name.
 
-```
-python decode.py -sbjDir ${subject_exp_ID} -sbj ${subject_exp_ID} -shfl 1 -shfl_s 0
-```
-
-`shfl` option specifies whether labels are shuffled (= 1) or not (= 0, default). For a given random seed, the same label permutation is used across all time points within each trial.
-`shfl_s` option specifies the random seed for shuffling. The argument should be an integer. If you specify the same argument number, the same shuffling results will be reproduced. You can use these options for univariate decoding, subordinate decoding, split-half decoding, and latency-stratified decoding as well. The suffix `_shfl_s[seed]` is appended to the base file name.
-
-The results will be saved under `super.postTrialNorm.shuffle` instead of `super.postTrialNorm`. Similarly, in the other decoding's cases, `.shuffle` suffix will be added to the directory where non-shuffled original decoding results are saved (e.g., `sub8way.postTrialNorm.shuffle`).
+   The results will be saved under `super.postTrialNorm.shuffle` instead of `super.postTrialNorm`. Similarly, in the other decoding's cases, `.shuffle` suffix will be added to the directory where non-shuffled original decoding results are saved (e.g., `sub8way.postTrialNorm.shuffle`).
 
 
 
