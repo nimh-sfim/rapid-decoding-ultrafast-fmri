@@ -12,10 +12,11 @@ PROCEDURE:
     bash makeFlocStatMask.sh
     ```
     Output files in the `${EXPDIR}/mapImg/flocStatMask`:
-    - `${subject_exp_ID}_flocStatMask.[axi, cor, sag].png`
+    - `${subject_exp_ID}_flocStatMask.[axi, cor, sag].png`      
         Voxels with the 400 highest t-values within the functionally defined HVC ROI overlaid on anatomical images in axial, coronal, and sagittal views, respectively.
-    - `${subject_exp_ID}_selectedVoxelIndex.dat`
-        Selected voxel indices and the corresponding t-values.
+    - `${subject_exp_ID}_selectedVoxelIndex.dat`        
+        Selected voxel indices and the corresponding t-values.      
+
     NOTE: Additional intermediate files are generated and retained during the creation of the `flocStatMask` images. These files can be used to understand how the final images were generated. You can delete them if they are no longer needed.
 
 

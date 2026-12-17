@@ -12,17 +12,17 @@ PROCEDURE:
     bash makeFlocImg.sh
     ```
     Output files in the `${EXPDIR}/mapImg/flocImg`:
-    - `${subject_exp_ID}_stat_tval_flocIntScr_alphaThrs_gturbo_o7.[axi, cor, sag].png`
+    - `${subject_exp_ID}_stat_tval_flocIntScr_alphaThrs_gturbo_o7.[axi, cor, sag].png`  
         Pseudocolored t-value maps (alpha-thresholded for voxels below the threshold value) overlaid on anatomical images in axial, coronal, and sagittal views, respectively.
-    - `${subject_exp_ID}_stat_tval_flocIntScr_alphaThrs_gturbo_o7_clust_rep.txt`
+    - `${subject_exp_ID}_stat_tval_flocIntScr_alphaThrs_gturbo_o7_clust_rep.txt`    
         Statistical cluster report.
-    - `${subject_exp_ID}_stat_tval_flocIntScr_alphaThrs_gturbo_o7_clust_cmd.txt`
+    - `${subject_exp_ID}_stat_tval_flocIntScr_alphaThrs_gturbo_o7_clust_cmd.txt`        
         Statistical cluster command log.
-    - `${subject_exp_ID}_stat_tval_flocIntScr_pbar_alphaThrs_gturbo_o7.png`
+    - `${subject_exp_ID}_stat_tval_flocIntScr_pbar_alphaThrs_gturbo_o7.png`     
         Colorbar image.
-    - `${subject_exp_ID}_stat_tval_flocIntScr_pbar_alphaThrs_gturbo_o7.txt`
+    - `${subject_exp_ID}_stat_tval_flocIntScr_pbar_alphaThrs_gturbo_o7.txt`     
         Colorbar information in text format.
-    - `${subject_exp_ID}_stat_tval_flocIntScr_pbar_alphaThrs_gturbo_o7.json`
+    - `${subject_exp_ID}_stat_tval_flocIntScr_pbar_alphaThrs_gturbo_o7.json`    
         Colorbar information in JSON format.
 
 

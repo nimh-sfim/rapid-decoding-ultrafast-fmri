@@ -13,8 +13,8 @@ PROCEDURE:
     bash makeFovImg.sh
     ```
     Output files in the `${EXPDIR}/mapImg/fovImg`:
-    - `${subject_exp_ID}_fovmask.[axi, cor, sag].png`
+    - `${subject_exp_ID}_fovmask.[axi, cor, sag].png`   
         Red FOV masks overlaid on anatomical images in axial, coronal, and sagittal views, respectively
-    - `${subject_exp_ID}_fovmask+orig.[BRIK.gz, HEAD]`
+    - `${subject_exp_ID}_fovmask+orig.[BRIK.gz, HEAD]`  
         FOV mask data in AFNI format.        
 
