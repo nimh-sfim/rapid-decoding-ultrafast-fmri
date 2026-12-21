@@ -2,7 +2,7 @@
 #
 # This script was originally written by 
 # Kenshu Koiso (k.koiso@maastrichtuniversity.nl)
-# Yoichi Miyawaki (yoichi.miyawaki@{nih.gov, uec.ac.jp})
+# Yoichi Miyawaki (yoichi.miyawaki@uec.ac.jp)
 #
 
 import pandas as pd
