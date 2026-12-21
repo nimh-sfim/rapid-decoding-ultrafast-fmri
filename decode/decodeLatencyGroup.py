@@ -1,6 +1,6 @@
 # decodeLatencyGroup.py --- decoding object categories from a series of fMRI signals with latency-based split of voxel groups
 #
-# This script is originally written by Yoichi Miyawaki (yoichi.miyawaki@{nih.gov, uec.ac.jp})
+# This script was originally written by Yoichi Miyawaki (yoichi.miyawaki@{nih.gov, uec.ac.jp})
 #
 
 import pandas as pd
@@ -84,8 +84,8 @@ if __name__ == '__main__':
         base = os.path.basename(tmpPath)        # the last directory name
         savePath = os.path.join(parent, base + '.shuffle/')
 
-    # set taget label
-    targetLabelList = ['trMammal','trVehicle'] # this label filled up stim + isi period
+    # set target label
+    targetLabelList = ['trMammal','trVehicle'] # these labels cover the stimulus and ISI periods
     targetLabelEncoding = [1, 2]
     targetLabelLevel = 0
 
@@ -118,14 +118,14 @@ if __name__ == '__main__':
     # detrend method
     detrendWithDemean = False
 
-    # average volume num
+    # time window mode
     timeWindowMode = 'tAvr' # average fMRI signals in the specified time windows
     #timeWindowMode = 'tOrg' # use fMRI signals in the specified time windows as is (just inflating sample size)
     #timeWindowMode = 'stFeat' # use fMRI signals in the specified time windows as spatio-temporal features (feature dimension is expanded)
 
     #timeWindowDirection = 'forward' # to the future
     #timeWindowDirection = 'backward' # to the past
-    timeWindowDirection = 'both' # to the future and the past with given amount (doubled+1 compared to forward and backward). this can be 0 (0 means only using that single point)
+    timeWindowDirection = 'both' # use nVolWindow volumes before and after the current volume (2*nVolWindow+1 volumes in total)
 
     # time scanning parameters
     volStep = 1
@@ -154,7 +154,7 @@ if __name__ == '__main__':
     nRun = len(np.unique(fmriOrg.index.get_level_values(runLevel)))
     
     if len(np.setdiff1d(fmriOrg.index.get_level_values(trialLevel), 0)) != nTrial:
-        print('****** WARNING: number of trials do not match to total number of unique trial ID ******')
+        print('****** WARNING: number of trials does not match the number of unique trial IDs ******')
 
     # prerest vol length
     prerestVolLength = int(4/TR)
@@ -192,7 +192,7 @@ if __name__ == '__main__':
     fmri = fmri.loc[:,voxelMaskIdx]
 
     # shift TR to compensate HRF delay between stimulus label and fMRI signals
-    print('===== Shift fmri volumus as specifed to compansate HRF delay =====')
+    print('===== Shift fmri volumes as specified to compensate for HRF delay =====')
     runEndIdx = len(np.unique(fmri.index.get_level_values(level=1)))
     fmri = fmri.drop(index=np.arange(shiftTR),level=1) 
     label = labelOrg.drop(index=np.arange(runEndIdx-shiftTR,runEndIdx),level=1)
@@ -217,7 +217,7 @@ if __name__ == '__main__':
         print('%d voxels were removed as outliers' % sum(maskIdx))
 
     else:
-        print('other ourtlier method has not been implemented')
+        print('other outlier method has not been implemented')
 
     # detrending
     print('===== Detrend (linear) =====')
@@ -238,7 +238,7 @@ if __name__ == '__main__':
     # decoding loop
     #
 
-    # drop prerest period (supposed to be labeld with 0) 
+    # drop prerest period (supposed to be labeled with 0) 
     fmri = fmri.drop(index=0,level=trialLevel)
     label = label.drop(index=0,level=trialLevel)
 
@@ -257,8 +257,8 @@ if __name__ == '__main__':
 
     # baseline period to convert signal into percent signal change
     # use the first second of each trial as the baseline for percent signal change
-    baselinePeriodSec = 1 # in second
-    baselinePeriodPoint = int(baselinePeriodSec/TR) # in second / TR = points
+    baselinePeriodSec = 1 # in seconds
+    baselinePeriodPoint = int(baselinePeriodSec/TR) # in seconds / TR = points
     baselinePeriod = np.arange(0,baselinePeriodPoint)
 
     # trial level normalization using baselinePeriod
@@ -267,11 +267,11 @@ if __name__ == '__main__':
         gXmat = np.array(gX)
         m = gXmat[baselinePeriod,:].mean(axis=0)
         trialPSC = (gXmat-m)/m
-        gXn = pd.DataFrame(trialPSC, index=gX.index, columns=gX.columns)  # conver to trial-wise PSC
+        gXn = pd.DataFrame(trialPSC, index=gX.index, columns=gX.columns)  # convert to trial-wise PSC
 
         fmri1 = pd.concat([fmri1, gXn],axis=0)  
 
-    # get number of feature
+    # get number of features
     nFeature = fmri1.shape[1]
 
     # extract min trial length
@@ -500,7 +500,7 @@ if __name__ == '__main__':
                 cvTestLabelMat = cvTestLabel[:,np.newaxis]
                 cvTestScoreMat = cvTestScore[:,np.newaxis]
             else:
-                # variables to store all results
+                # append results
                 cvTrainPredMat = np.concatenate((cvTrainPredMat, cvTrainPred[:,np.newaxis]), axis=1) 
                 cvTrainLabelMat = np.concatenate((cvTrainLabelMat, cvTrainLabel[:,np.newaxis]), axis=1)
                 cvTrainScoreMat = np.concatenate((cvTrainScoreMat, cvTrainScore[:,np.newaxis]), axis=1)
@@ -566,8 +566,6 @@ if __name__ == '__main__':
 
         plt.axhline(50, linestyle='-.', color='k', linewidth=1) # asymptotic chance
         plt.axhline(chanceRate*100, linestyle='-.', color='gray', linewidth=1) # statistical chance
-
-        #plt.show()
 
         saveFigFormat = 'pdf'
         saveFigFileName = savePath + resultTitle + '.' + saveFigFormat

@@ -1,9 +1,9 @@
 # How to run preprocessing steps
 
 REQUIREMENTS:
-1. In the following documentation and scripts, ${subject_exp_ID} is assumed to follow the naming convention `S1`, `S2`, `S3`, ..., `S14`. If you download the dataset from OpenNeuro, subject IDs are represented as `sub-001`, `sub-002`, ... It may be convenient to rename the subject directories to `S1`, `S2`, ...
-2. `EXPDIR` serves as the root directory for the following analyses, and subject directories should be placed under `EXPDIR/preprocessing`. Thus, the path to each subject directory should be `EXPDIR/preprocessing/${subject_exp_ID}`. Other directories and files required for subsequent processing steps, such as `EXPDIR/decode`, `EXPDIR/HRF`, and `EXPDIR/analysis`, should be placed directly under `EXPDIR`. These directories will be used in later analysis steps.
-3. All paths specified in this `README.preprocessing.md` file are relative to the subject directory, i.e., `EXPDIR/preprocessing/${subject_exp_ID}/`.
+1. In the following documentation and scripts, `${subject_exp_ID}` is assumed to follow the naming convention `S1`, `S2`, `S3`, ..., `S14`. If you download the dataset from OpenNeuro, subject IDs are represented as `sub-001`, `sub-002`, ... It may be convenient to rename the subject directories to `S1`, `S2`, ...
+2. `${EXPDIR}` serves as the root directory for the following analyses, and subject directories should be placed under `${EXPDIR}/preprocessing`. Thus, the path to each subject directory should be `${EXPDIR}/preprocessing/${subject_exp_ID}`. Other directories and files required for subsequent processing steps, such as `${EXPDIR}/decode`, `${EXPDIR}/HRF`, and `${EXPDIR}/analysis`, should be placed directly under `${EXPDIR}`. These directories will be used in later analysis steps. Use the provided `subject_exp_ID` directory as a template for each subject directory.
+3. All paths specified in this `README.preprocessing.md` file are relative to the subject directory, i.e., `${EXPDIR}/preprocessing/${subject_exp_ID}/`.
 4. In the following scripts, replace the placeholder `subject_exp_ID` with the actual subject ID (e.g., S1) wherever it appears.
 5. The provided scripts use `S7` as a representative example. Modify the subject IDs and other subject-specific parameters as appropriate.
 
@@ -40,38 +40,39 @@ PROCEDURES:
 It generates motion-corrected functional datasets that are coregistered to the skull-stripped anatomical data, which have already been coregistered to the functional images of the decoding session. Physiological noise removal, spatial smoothing, scaling, and linear regression are performed to generate an activation map for the functional localizer session.
 
 ## Run FreeSurfer 'recon-all' to extract cortical gray matter mask
-1. Move to ./freesurfer directory
-2. Copy anatomical data skull-stripped by AFNI sswarper under ./freesurfer. Alternatively, you can create a symbolic link to the anatomical data.
-3. Run recon-all_forSSbyAFNI.sh after modifying ${targetFile} and ${sbjDir} according to the anatomical data name and subject ID.
+1. Move to `freesurfer` directory
+2. Copy anatomical data skull-stripped by AFNI sswarper under `freesurfer`. Alternatively, you can create a symbolic link to the anatomical data.
+3. Run `recon-all_forSSbyAFNI.sh` after modifying `${targetFile}` and `${sbjDir}` according to the anatomical data name and subject ID.
 
 ## Inverse warping of Glasser's atlas to individual brain coregistered to functional data
-1. Move to ./invWarp directory
-2. Run transGlasser.sh after modifying ${sbjID} and ${sbjAnatID} according to subject ID for main data and subject ID for anatomical data.
+1. Move to `invWarp` directory
+2. Run `transGlasser.sh` after modifying `${sbjID}` and `${sbjAnatID}` according to subject ID for main data and subject ID for anatomical data.
 
 ## Linear transformation of individual cortical gray matter mask to individual brain coregistered to functional data
-1. Move to ./invWarp directory
-2. Copy ./freesurfer/${sbjID}/mri/ribbon.mgz, which is the output of FreeSurfer recon-all, under ./invWarp. Symbolic link to the ribbon.mgz can work as well.
-3. Run mri_convert to convert ribbon.mgz to ribbon.nii, which is the input for transCorticalRibbon.sh
-4. Run transCorticalRibbon.sh after modifying ${sbjID} and ${sbjAnatID} according to subject ID for main data and subject ID for anatomical data.
+1. Move to `invWarp` directory
+2. Copy `freesurfer/${sbjID}/mri/ribbon.mgz`, which is the output of FreeSurfer recon-all, under `invWarp`. Symbolic link to the ribbon.mgz can work as well.
+3. Run `mri_convert` to convert `ribbon.mgz` to `ribbon.nii`, which is the input for `transCorticalRibbon.sh`
+4. Run `transCorticalRibbon.sh` after modifying `${sbjID}` and `${sbjAnatID}` according to subject ID for main data and subject ID for anatomical data.
 
 ## Define statistically thresholded masks based on the functional localizer within cortical gray matter
-1. Move to ./roiMaskDumped directory
-2. Run dumpStatClusterMaskCorticalRibbon.sh after modifying ${sbjID}, ${sbjFlocID}, and ${sbjAnatID} according to subject ID for main data, functional localizer data, and anatomical data. 
+1. Move to `roiMaskDumped` directory
+2. Run `dumpStatClusterMaskCorticalRibbon.sh` after modifying `${sbjID}`, `${sbjFlocID}`, and `${sbjAnatID}` according to subject ID for main data, functional localizer data, and anatomical data. 
 
 ## Define statistically thresholded masks based on the functional localizer within Glasser's atlas regions
-1. Move to ./roiMaskDumped directory
-2. Run dumpStatClusterMaskGlasser.sh after modifying ${sbjID} and ${sbjFlocID} according to subject ID for main data, functional localizer data, and anatomical data. 
+1. Move to `roiMaskDumped` directory
+2. Run `dumpStatClusterMaskGlasser.sh` after modifying `${sbjID}` and `${sbjFlocID}` according to subject ID for main data, functional localizer data, and anatomical data. 
 
 ## fMRI signal extraction for each region of interest (ROI)
-1. Move to ./roiMaskDumped directory
-2. Run dumpSignalStatROImaskIndvGM.sh to extract fMRI signal values within the masks corresponding to higher visual cortex (object-category responsive areas). Modify ${sbjID}, ${sbjFlocID}, and ${targetList} according to subject ID for main data and functional localizer data, and run numbers.
-3. Run dumpSignalAnatROImaskIndvGM.sh to extract fMRI signal values within the masks corresponding to anatomically defined bilateral V1. Modify ${sbjID}, ${sbjFlocID}, ${sbjAnatID}, and ${targetList} according to subject ID for main data, functional localizer data and anatomical data, and run numbers.
+1. Move to `roiMaskDumped` directory
+2. Run `dumpSignalStatROImaskIndvGM.sh` to extract fMRI signal values within the masks corresponding to higher visual cortex (object-category responsive areas). Modify `${sbjID}`, `${sbjFlocID}`, and `${targetList}` according to subject ID for main data and functional localizer data, and run numbers.
+3. Run `dumpSignalAnatROImaskIndvGM.sh` to extract fMRI signal values within the masks corresponding to anatomically defined bilateral V1. Modify `${sbjID}`, `${sbjFlocID}`, `${sbjAnatID}`, and `${targetList}` according to subject ID for main data, functional localizer data and anatomical data, and run numbers.
 
 ## Prepare the stimulus event information
-1. Place the stimulus event information for the main decoding session in the ./stimMain directory. All the necessary information is provided in TSV files in the OpenNeuro repository. However, makeDataset.py, which is to be run in the next step, requires the stimulus event information in MAT files. Therefore, you need to convert the TSV files to MAT files using the variable names expected by makeDataset.py.
+1. Place the stimulus event information for the main decoding session in the `stimMain` directory. All the necessary information is provided in TSV files in the OpenNeuro repository. However, `makeDataset.py`, which is to be run in the next step, requires the stimulus event information in MAT files. Therefore, you need to convert the TSV files to MAT files using the variable names expected by `makeDataset.py`.
 
 ## Make dataset for main analyses
-1. Move to ./dataset directory
-2. Run makeDataset.py after modifying the corresponding parts according to subject ID for main data, functional localizer data, and run numbers for decoding session. The script generates a pandas DataFrame containing fMRI signal values and stimulus event information for each trial, which is used for the main analyses, along with JSON files containing parameter information. The DataFrame and JSON files are saved in the ./dataset/mask_intact_vs_scramble_tstat_onesided_p0001_clusterNN1vx40_GlasserMasked/ directory. The directory name reflects the default parameters used for mask definition.
+1. Move to `dataset` directory
+2. Run `makeDataset.py` after modifying the corresponding parts according to subject ID for main data, functional localizer data, and run numbers for decoding session. The script generates a pandas DataFrame containing fMRI signal values and stimulus event information for each trial, which is used for the main analyses, along with JSON files containing parameter information. The DataFrame and JSON files are saved in the `dataset/mask_intact_vs_scramble_tstat_onesided_p0001_clusterNN1vx40_GlasserMasked/` directory. The directory name reflects the default parameters used for mask definition.
 
-
+## Prepare datasets for subsequent analyses
+For each subject, copy the `dataset` directory generated in the previous step from `${EXPDIR}/preprocessing/${subject_exp_ID}/` to `${EXPDIR}/preprocessed/${subject_exp_ID}/`. Alternatively, you can create a symbolic link to the `dataset` directory. The resulting directory structure is used in the subsequent analyses.

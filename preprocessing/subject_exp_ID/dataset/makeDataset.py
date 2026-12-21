@@ -11,7 +11,7 @@ import numpy as np
 import scipy.io as sio
 import deepdish as dd
 import json as js
-import sys, os, re, ipdb
+import sys, os, re
 
 ########################################################
 # save mode selection

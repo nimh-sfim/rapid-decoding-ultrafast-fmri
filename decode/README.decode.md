@@ -30,7 +30,7 @@ The "vehicle" category contains four subordinate-level categories:
    ```
    python decode.py -sbjDir ${subject_exp_ID} -sbj ${subject_exp_ID}
    ```
-3. The time-resolved decoding results will be saved under `${EXPDIR}/results/${subject_exp_ID}/result.thrsX`, where X depends on the threshold for voxel outlier removal. The subdirectory structure depends on the parameter settings. With the default settings, the results will be saved in: 
+3. The time-resolved decoding results will be saved under `${EXPDIR}/results/${subject_exp_ID}/result.thrsXp`, where X depends on the threshold for voxel outlier removal. The subdirectory structure depends on the parameter settings. With the default settings, the results will be saved in: 
    ```
    ${EXPDIR}/results/${subject_exp_ID}/result.thrs1p/mask_intact_vs_scramble_tstat_onesided_p0001_clusterNN1vx40_GlasserMasked/decode_indvGM/HVC/voxel.top400/super.postTrialNorm/
    ```
@@ -143,7 +143,7 @@ You can prepare the decoding results for label permutation tests by shuffling tr
    python decode.py -sbjDir ${subject_exp_ID} -sbj ${subject_exp_ID} -shfl 1 -shfl_s 0
    ```
    `shfl` option specifies whether labels are shuffled (= 1) or not (= 0, default). For a given random seed, the same label permutation is used across all time points within each trial.
-   `shfl_s` option specifies the random seed for shuffling. The argument should be an integer. If you specify the same argument number, the same shuffling results will be reproduced. You can use these options for univariate decoding, subordinate decoding, split-half decoding, and latency-stratified decoding as well. The suffix `_shfl_s[seed]` is appended to the base file name.
+   `shfl_s` option specifies the random seed for shuffling. The argument should be an integer. If you specify the same argument number, the same shuffling results will be reproduced. You can use these options for univariate decoding, subordinate decoding, split-half decoding, and latency-stratified decoding as well. The suffix `_shfl_s[seed]` is appended to the base file name. To reproduce the label permutation tests in this study, run the corresponding decoding script for each subject and condition using 500 random seeds.
 
    The results will be saved under `super.postTrialNorm.shuffle` instead of `super.postTrialNorm`. Similarly, in the other decoding's cases, `.shuffle` suffix will be added to the directory where non-shuffled original decoding results are saved (e.g., `sub8way.postTrialNorm.shuffle`).
 
