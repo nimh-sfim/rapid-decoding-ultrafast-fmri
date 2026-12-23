@@ -1,6 +1,6 @@
 # Make materials for Figure 3
 
-REQUIREMENTS:
+## REQUIREMENTS:
 1. All paths in this document are relative to `${EXPDIR}`.
 2. Preprocessed data files (hdf5 and json format) should be stored in:
     ```
@@ -22,7 +22,7 @@ S1, S2, S3, ..., S14. If you download the test data from OpenNeuro, the subject 
 11. The notebook `detectDecodingOnset.ipynb` uses parallel file loading with 24 workers (`nWorkers = 24`). Adjust `nWorkers` according to your computing environment.
 
 
-PROCEDURE: 
+## PROCEDURE: 
 1. Run `decode.ipynb`   
     Output files:
     - `decode_sbjAll_postTrialNorm.hdf5`    
@@ -57,15 +57,15 @@ PROCEDURE:
     - `decodeOnset_max_cmass_postTrialNorm.pdf`     
         Figure showing decoding onset (Figure 3C).
 
-    NOTE: The following files are used for Supplementary Figures 4 and 6.
+    NOTE: The following files are used for Figures S4 and S6.
     - `decode_HRF_compare_onsetLatency.pdf`     
-        Comparison of decoding and HRF onset times (Supplementary Figure 6A).
+        Comparison of decoding and HRF onset times (Figure S6A).
     - `decode_HRF_compare_peakLatency.pdf`      
-        Comparison of decoding and HRF peak times (Supplementary Figure 6B).
+        Comparison of decoding and HRF peak times (Figure S6B).
     - `decode_HRF_compare_onsetToPeakTime.pdf`      
-        Comparison of decoding and HRF onset-to-peak intervals (Supplementary Figure 6C).
+        Comparison of decoding and HRF onset-to-peak intervals (Figure S6C).
     - `decodeOnset_vs_peakValue_correlation.pdf`        
-        Correlation between decoding onset and peak accuracy (Supplementary Figure 4).
+        Correlation between decoding onset and peak accuracy (Figure S4).
 
 
 5. Run `decodeCalcEffSize.ipynb`        

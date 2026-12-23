@@ -56,17 +56,17 @@ Follow the instructions in the corresponding README files to reproduce the mater
 
 **Supplementary figures**
 
-- [Supplementary Figure 1](mapImg/README.FigureS1.md)
-- [Supplementary Figure 2](mapImg/README.FigureS2.md)
-- [Supplementary Figure 3](mapImg/README.FigureS3.md)
-- [Supplementary Figure 4](analysis/README.FigureS4.md)
-- [Supplementary Figure 5](analysis/README.FigureS5.md)
-- [Supplementary Figure 6](analysis/README.FigureS6.md)
-- [Supplementary Figure 7](analysis/README.FigureS7.md)
-- [Supplementary Figure 8](analysis/README.FigureS8.md)
-- [Supplementary Figure 9](analysis/README.FigureS9.md)
-- [Supplementary Figure 10](sparse/analysis/README.Figures8_S10.md)
-- [Supplementary Figure 11](analysis/README.FigureS11.md)
+- [Figure S1](mapImg/README.FigureS1.md)
+- [Figure S2](mapImg/README.FigureS2.md)
+- [Figure S3](mapImg/README.FigureS3.md)
+- [Figure S4](analysis/README.FigureS4.md)
+- [Figure S5](analysis/README.FigureS5.md)
+- [Figure S6](analysis/README.FigureS6.md)
+- [Figure S7](analysis/README.FigureS7.md)
+- [Figure S8](analysis/README.FigureS8.md)
+- [Figure S9](analysis/README.FigureS9.md)
+- [Figure S10](sparse/analysis/README.Figures8_S10.md)
+- [Figure S11](analysis/README.FigureS11.md)
 
 ## Software environment
 

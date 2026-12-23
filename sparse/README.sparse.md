@@ -1,6 +1,6 @@
 # Sparse decoding analysis
 
-REQUIREMENTS:
+## REQUIREMENTS:
 1. All paths in this document are relative to `${EXPDIR}`.
 2. Preprocessed data files (HDF5 and JSON format) should be stored in:
     ```
@@ -30,6 +30,8 @@ REQUIREMENTS:
 8. The `smoothn.m` function should be downloaded from [MATLAB Central](https://www.mathworks.com/matlabcentral/fileexchange/25634-smoothn) and placed in `${EXPDIR}/sparse/script/`.
 9. Adjust the path to the MATLAB executable in `makeVenousMap.sh` according to your computing environment.
 
+
+## PROCEDURE:
 ## Sparse decoding of superordinate-level object categories
 NOTE: In the paper, we refer to this decoding as "animal vs. vehicle".
 In the code, we follow the ImageNet naming convention and refer to it

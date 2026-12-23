@@ -1,6 +1,6 @@
 # Main decoding analysis
 
-REQUIREMENTS:
+## REQUIREMENTS:
 1. All paths are relative to EXPDIR directory.
 2. Preprocessed data files (in HDF5 and JSON formats) should be stored in
    `${EXPDIR}/preprocessed/${subject_exp_ID}/dataset/mask_intact_vs_scramble_tstat_onesided_p0001_clusterNN1vx40_GlasserMasked/`.
@@ -16,6 +16,7 @@ REQUIREMENTS:
    Rename the subject directories and files as appropriate to follow
    the naming convention used in the scripts.
 
+## PROCEDURE: 
 ## Decoding superordinate-level object categories
 NOTE: In the paper, we refer to this decoding as "animal vs. vehicle".
 In the code, we follow the ImageNet naming convention and refer to it
@@ -44,15 +45,15 @@ The "vehicle" category contains four subordinate-level categories:
    and the NPZ file contains the corresponding numerical results.
 
 ## Decoding superordinate-level object categories using ROI-averaged signals
-Run the same python code similarly but with an 'univariate' option as
+1. Move to `${EXPDIR}/decode`
+2. Run the same python code similarly but with an 'univariate' option as
    ```
    python decode.py -sbjDir ${subject_exp_ID} -sbj ${subject_exp_ID} --univariate 1
    ```
-You will find the results under 'decodeUniVar_indvGM' instead of 'decode_indvGM'.
+   You will find the results under 'decodeUniVar_indvGM' instead of 'decode_indvGM'.
 
-# Decoding subordinate-level object categories
+## Decoding subordinate-level object categories
 All eight object categories at subordinate-level ('Male','Female','SiberianHusky','ToyPoodle','AirLiner','Fighter','Jeep',and 'SportsCar') decoding can be performed as follows.
-
 1. Move to `${EXPDIR}/decode` 
 2. Run the following command:
    ```
@@ -70,10 +71,8 @@ All eight object categories at subordinate-level ('Male','Female','SiberianHusky
    The base file names of these files can change according to the parameter you choose. pdf is a visualization of the time course of time-resolved decoding and npz file corresponds to its numerical data. 
 
 
-# Split-half decoding analysis
-
+## Split-half decoding analysis
 This performs the same analysis to the superordinate-level object category decoding but using the half of the data (even/odd runs).
-
 1. Move to `${EXPDIR}/decode`
 2. Run the following command:
    ```
@@ -102,7 +101,8 @@ This performs the same analysis to the superordinate-level object category decod
    The base file names of these files can change according to the parameter you choose. pdf is a visualization of the time course of time-resolved decoding and npz file corresponds to its numerical data. 
 
 ## Decoding without temporal smoothing
-Run the same python code similarly but run the code with an `-nw 0` option as
+1. Move to `${EXPDIR}/decode`
+2. Run the same python code similarly but run the code with an `-nw 0` option as
    ```
    python decode.py -sbjDir ${subject_exp_ID} -sbj ${subject_exp_ID} -nw 0
    ```
@@ -113,8 +113,7 @@ Run the same python code similarly but run the code with an `-nw 0` option as
    ${subject_exp_ID}_trMammal_vs_trVehicle_nVolWin0both_winAvrtAvr.npz
    ```
 
-# Latency-stratified decoding analysis
-## Decoding superordinate-level object categories for latency-split groups
+## Latency-stratified decoding analysis
 The label convention is the same as the main decoding analysis described above.
 
 1. Move to `${EXPDIR}/decode`

@@ -1,13 +1,13 @@
 # How to run preprocessing steps
 
-REQUIREMENTS:
+## REQUIREMENTS:
 1. In the following documentation and scripts, `${subject_exp_ID}` is assumed to follow the naming convention `S1`, `S2`, `S3`, ..., `S14`. If you download the dataset from OpenNeuro, subject IDs are represented as `sub-001`, `sub-002`, ... It may be convenient to rename the subject directories to `S1`, `S2`, ...
 2. `${EXPDIR}` serves as the root directory for the following analyses, and subject directories should be placed under `${EXPDIR}/preprocessing`. Thus, the path to each subject directory should be `${EXPDIR}/preprocessing/${subject_exp_ID}`. Other directories and files required for subsequent processing steps, such as `${EXPDIR}/decode`, `${EXPDIR}/HRF`, and `${EXPDIR}/analysis`, should be placed directly under `${EXPDIR}`. These directories will be used in later analysis steps. Use the provided `subject_exp_ID` directory as a template for each subject directory.
 3. All paths specified in this `README.preprocessing.md` file are relative to the subject directory, i.e., `${EXPDIR}/preprocessing/${subject_exp_ID}/`.
 4. In the following scripts, replace the placeholder `subject_exp_ID` with the actual subject ID (e.g., S1) wherever it appears.
 5. The provided scripts use `S7` as a representative example. Modify the subject IDs and other subject-specific parameters as appropriate.
 
-PROCEDURES: 
+## PROCEDURE: 
 ## Skull stripping
 1. Put the T1 anatomical data under `sswarp` directory. You can rename the directory as you like (if you modify other corresponding parts accordingly).
 2. Move to the directory and run `afni_sswarp.sh`. This script performs skull-stripping of the corresponding anatomical data.

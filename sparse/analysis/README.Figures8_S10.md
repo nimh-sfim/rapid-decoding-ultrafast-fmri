@@ -1,6 +1,6 @@
-# Make materials for Figure 8 and Supplementary Figure 10
+# Make materials for Figure 8 and Figure S10
 
-REQUIREMENTS:
+## REQUIREMENTS:
 1. All paths in this document are relative to `${EXPDIR}`.
 2. Preprocessed data files (HDF5 and JSON format) should be stored in:
     ```
@@ -19,8 +19,8 @@ REQUIREMENTS:
 7. Output files are stored in the `pdf/` subdirectory.
 8. The notebook should be run from top to bottom in Jupyter Notebook.
 
-PROCEDURE:
-1. Run `sparseAnalysis.ipynb` with `nSmoothingWin = 1` for Figure 8 and `nSmoothingWin = 3` for Supplementary Figure 10.
+## PROCEDURE:
+1. Run `sparseAnalysis.ipynb` with `nSmoothingWin = 1` for Figure 8 and `nSmoothingWin = 3` for Figure S10.
 
     Output files (`S` corresponds to `nSmoothingWin`):      
     - `decodeSparse_sbjMean_runmeanNorm_nSmoothWinS.pdf`        

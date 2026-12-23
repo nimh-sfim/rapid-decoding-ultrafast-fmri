@@ -1,6 +1,6 @@
-# Make materials for Supplementary Figure 5
+# Make materials for Figure S5
 
-REQUIREMENTS:
+## REQUIREMENTS:
 1. All paths in this document are relative to `${EXPDIR}`.
 2. Preprocessed data files (HDF5 and JSON format) should be stored in:
     ```
@@ -21,7 +21,7 @@ S1, S2, S3, ..., S14. If you download the test data from OpenNeuro, the subject 
 10. All notebooks should be executed from top to bottom in Jupyter Notebook.
 11. The notebook `detectDecodingOnset_sub8way.ipynb` uses parallel file loading with 24 workers (`nWorkers = 24`). Adjust `nWorkers` according to your computing environment.
 
-PROCEDURE: 
+## PROCEDURE: 
 1. Run `decodeSub8way.ipynb`        
     Output files:       
     - `decode_sbjAll_postTrialNorm_sub8way.hdf5`        
@@ -40,7 +40,7 @@ PROCEDURE:
     - `compHRF_['tr' + one of eight subordinate categories]_timecourse_sbjMean_postTrialNorm_ccValid_mPeakCenter_sub8way.pdf`       
         Figure showing the HRF averaged across subjects for each subordinate category.
     - `decode_HRF_compare_postTrialNorm_ccValid_mPeakCenter_sub8way.pdf`        
-        Figure comparing the time courses of decoding accuracy and HRFs averaged across participants (Supplementary Figure 5A).
+        Figure comparing the time courses of decoding accuracy and HRFs averaged across participants (Figure S5A).
 
 3. Run `detectDecodingOnset_sub8way.ipynb`      
     Output files:       
@@ -49,11 +49,11 @@ PROCEDURE:
     - `decodeOnset_max_cmass_postTrialNorm_sub8way.pdf`     
         Figure showing decoding onset for subordinate-level decoding.
     - `decodeOnset_compare_super_sub8way.pdf`       
-        Comparison of superordinate-level and subordinate-level decoding onset (Supplementary Figure 5B).
+        Comparison of superordinate-level and subordinate-level decoding onset (Figure S5B).
 
 
 4. Run `decodeCalcEffSize_sub8way.ipynb`        
     Output file:        
     - `Cohens_d_timecourse_with_CI_sub8way.pdf`         
-        Time course of effect size (Cohen's d) with 95% confidence intervals for subordinate-level decoding (Supplementary Figure 5C).
+        Time course of effect size (Cohen's d) with 95% confidence intervals for subordinate-level decoding (Figure S5C).
 

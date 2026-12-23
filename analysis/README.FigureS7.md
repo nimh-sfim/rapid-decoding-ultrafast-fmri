@@ -1,6 +1,6 @@
-# Make materials for Supplementary Figure 7
+# Make materials for Figure S7
 
-REQUIREMENTS:
+## REQUIREMENTS:
 1. All paths in this document are relative to `${EXPDIR}`.
 2. Preprocessed data files (HDF5 and JSON format) should be stored in:
     ```
@@ -23,7 +23,7 @@ S1, S2, S3, ..., S14. If you download the test data from OpenNeuro, the subject 
 12. The notebooks `detectDecodingOnset_oddRun.ipynb` and `detectDecodingOnset_evenRun.ipynb` use parallel file loading with 24 workers (`nWorkers = 24`). Adjust `nWorkers` according to your computing environment.
 
 
-PROCEDURE: 
+## PROCEDURE: 
 1. Run `detectDecodingOnset_[oddRun, evenRun].ipynb`        
     Output files:       
     - `decodeOnset_max_cmass_postTrialNorm_[oddRun, evenRun].hdf5`      
@@ -36,9 +36,9 @@ PROCEDURE:
     - `decode_sbjMean_postTrialNorm_splitHalf_compare_even_odd_full_run.npz`        
         Summary of decoding time courses for odd, even, and full runs.
     - `decode_sbjMean_postTrialNorm_splitHalf_compare_even_odd_full_run.pdf`        
-        Comparison of decoding time courses between odd, even, and full runs (Supplementary Figure 7A).
+        Comparison of decoding time courses between odd, even, and full runs (Figure S7A).
     - `decode_sbjMean_postTrialNorm_splitHalf_compare_peakAccuracy.pdf`     
-        Comparison of peak decoding accuracy between odd, even, and full runs (Supplementary Figure 7B).
+        Comparison of peak decoding accuracy between odd, even, and full runs (Figure S7B).
 
 3. Run `decode_HRF_crosscorr_splitHalf_[oddRun, evenRun].ipynb`     
     Output files:       
@@ -47,7 +47,7 @@ PROCEDURE:
     - `compHRF_[trMammal, trVehicle]_ccHistVars_allSbj_validCC_postTrialNorm_mPeakCenter_[oddRun, evenRun].npz`     
         Summary of probability distributions of cross-correlation lags between decoding and HRF time courses.
     - `compHRF_[trMammal, trVehicle]_ccHistProb_allSbj_validCC_postTrialNorm_mPeakCenter_[oddRun, evenRun]_probOverlay_allSbj.pdf`              
-        Probability distributions of cross-correlation lags between decoding and HRF time courses (Supplementary Figure 7C).
+        Probability distributions of cross-correlation lags between decoding and HRF time courses (Figure S7C).
     - `compHRF_[trMammal, trVehicle]_ccHistLagMean_allSbj_validCC_postTrialNorm_mPeakCenter_[oddRun, evenRun]_sbjMeanSwarm.pdf`     
         Figure showing the distribution of individual mean cross-correlation lags between decoding and HRF time courses.
     - `compHRF_[trMammal, trVehicle]_ccHistLagMean_allSbj_validCC_postTrialNorm_mPeakCenter_[oddRun, evenRun].hdf5`     
@@ -56,4 +56,4 @@ PROCEDURE:
 4. Run `decode_HRF_crosscorr_splitHalf_compare.ipynb`       
     Output files:       
     - `compHRF_[trMammal, trVehicle]_odd_even_scatter_allSbj.pdf`       
-        Figure comparing individual mean cross-correlation lags between odd and even runs (Supplementary Figure 7D).
+        Figure comparing individual mean cross-correlation lags between odd and even runs (Figure S7D).

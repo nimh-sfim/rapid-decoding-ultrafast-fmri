@@ -1,6 +1,6 @@
 # Make materials for Figure 5
 
-REQUIREMENT:
+## REQUIREMENTS:
 1. All paths in this document are relative to `${EXPDIR}`.
 2. Preprocessed data files (HDF5 and JSON format) should be stored in:       
     ```
@@ -18,7 +18,7 @@ S1, S2, S3, ..., S14. If you download the test data from OpenNeuro, the subject 
 7. Output files are stored in the `hdf5/`, `npz/`, and `pdf/` subdirectories according to their file formats.
 8. All notebooks should be executed from top to bottom in Jupyter Notebook.
 
-PROCEDURE: 
+## PROCEDURE: 
 1. Run `decode_HRF_crosscorr.ipynb`     
     Output files:
     - `compHRF_[trMammal, trVehicle]_ccHistProb_allSbj_validCC_postTrialNorm_mPeakCenter.hdf5`      

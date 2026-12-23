@@ -1,6 +1,6 @@
 # Make materials for Figure 4
 
-REQUIREMENTS:
+## REQUIREMENTS:
 1. All paths in this document are relative to `${EXPDIR}`.
 2. Preprocessed data files (HDF5 and JSON format) should be stored in:       
     ```
@@ -22,7 +22,7 @@ S1, S2, S3, ..., S14. If you download the test data from OpenNeuro, the subject 
 11. All notebooks should be executed from top to bottom in Jupyter Notebook.
 12. The notebook `detectDecodingOnset_univar.ipynb` uses parallel file loading with 24 workers (`nWorkers = 24`). Adjust `nWorkers` according to your computing environment.
 
-PROCEDURE: 
+## PROCEDURE: 
 1. Run `decodeUniVar.ipynb`     
     Output files:
     - `decodeUniVar_sbjAll_postTrialNorm.hdf5`      
